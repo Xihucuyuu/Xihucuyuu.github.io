@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090d12">
+<title>精密制造 · 工业数字展厅</title>
+<style>
+:root{--bg:#090d12;--panel:#101820;--line:#263440;--text:#eaf1f5;--muted:#8fa2af;--cyan:#61d8e8;--amber:#ffb45b}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:var(--bg);color:var(--text);font-family:Inter,"Microsoft YaHei",system-ui,sans-serif}body{overflow:hidden}
+#app{height:100%;display:grid;grid-template-rows:64px 1fr}
+header{display:flex;align-items:center;justify-content:space-between;padding:0 26px;border-bottom:1px solid var(--line);background:#0b1117;z-index:3}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.12em}.mark{width:28px;height:28px;border:1px solid var(--cyan);transform:rotate(45deg);position:relative}.mark:after{content:"";position:absolute;inset:6px;background:var(--cyan);opacity:.7}
+header small{color:var(--muted);letter-spacing:.18em;font-size:10px}.live{font-size:11px;color:#9ad7c2;display:flex;gap:8px;align-items:center}.dot{width:7px;height:7px;border-radius:50%;background:#65d9a9;box-shadow:0 0 12px #65d9a9}
+main{display:grid;grid-template-columns:260px 1fr 290px;min-height:0}
+aside{background:#0c131a;padding:22px 18px;border-right:1px solid var(--line);overflow:auto}.right{border-right:0;border-left:1px solid var(--line)}
+.eyebrow{font-size:10px;letter-spacing:.2em;color:var(--cyan);margin:8px 0 16px}.section-title{font-size:19px;font-weight:650;margin:0 0 6px}.sub{font-size:12px;color:var(--muted);line-height:1.7}
+.scene-list{display:grid;gap:8px;margin-top:22px}.scene{width:100%;text-align:left;border:1px solid transparent;background:#111b24;color:var(--text);padding:14px;border-radius:8px;cursor:pointer;transition:.2s}.scene:hover{border-color:#47616e}.scene.active{background:linear-gradient(110deg,#16303a,#14212a);border-color:#3a8490}.scene b{display:block;font-size:13px;margin-bottom:5px}.scene span{font-size:10px;color:var(--muted)}.num{color:var(--cyan);font:11px monospace;margin-right:9px}
+#stage{position:relative;min-width:0;min-height:0;background:radial-gradient(ellipse at 50% 48%,#1b2b34 0,#0c141b 48%,#090d12 80%)}#view{position:absolute;inset:0}canvas{display:block;width:100%;height:100%}
+.overlay{position:absolute;pointer-events:none;left:30px;top:28px}.tag{font:10px monospace;letter-spacing:.16em;color:var(--cyan)}.headline{font-size:clamp(23px,3vw,38px);font-weight:650;margin:10px 0 7px;letter-spacing:.04em}.desc{font-size:12px;color:#a9bac4;max-width:440px;line-height:1.8}
+.hud{position:absolute;bottom:22px;left:24px;right:24px;display:flex;justify-content:space-between;align-items:end;pointer-events:none}.hint{font-size:10px;color:#90a4b0;letter-spacing:.1em}.controls{display:flex;gap:8px;pointer-events:auto}.ctrl{border:1px solid #3a505e;color:#dce9ef;background:#111d26;padding:9px 12px;border-radius:5px;font-size:11px;cursor:pointer}.ctrl:hover{border-color:var(--cyan);color:var(--cyan)}
+.metric{padding:13px 0;border-bottom:1px solid #1f2c35}.metric:last-child{border:0}.metric label{font-size:10px;color:var(--muted);letter-spacing:.12em}.metric strong{display:block;font:22px/1.4 ui-monospace,monospace;color:#e7f4f8;margin-top:5px}.metric small{font-size:10px;color:#78909d}
+.info-card{margin-top:22px;padding:14px;border:1px solid #263844;border-radius:7px;background:#101a22}.info-card h3{font-size:12px;margin:0 0 9px}.info-card p{font-size:11px;color:var(--muted);line-height:1.8;margin:0}
+.legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:15px;font-size:10px;color:var(--muted)}.key{display:flex;gap:6px;align-items:center}.swatch{width:7px;height:7px;border-radius:50%;background:var(--cyan)}.swatch.amber{background:var(--amber)}
+#loading{position:absolute;inset:0;display:grid;place-items:center;background:#0b1117;z-index:2;color:#b7cbd4;font-size:12px;letter-spacing:.15em;transition:opacity .5s}
+@media(max-width:900px){main{grid-template-columns:205px 1fr}.right{display:none}.overlay{left:18px;top:18px}.hud{left:15px;right:15px}}@media(max-width:620px){#app{grid-template-rows:56px 1fr}header{padding:0 15px}header small{display:none}main{grid-template-columns:1fr;grid-template-rows:auto 1fr}.left{padding:10px 12px;border-right:0;border-bottom:1px solid var(--line)}.left .eyebrow,.left .sub{display:none}.left .section-title{font-size:14px}.scene-list{display:flex;gap:6px;margin-top:9px;overflow:auto}.scene{min-width:145px;padding:9px}.scene b{font-size:11px}#stage{min-height:0}.overlay{top:14px}.headline{font-size:22px}.desc{max-width:85%;font-size:10px}.hud{bottom:12px}.hint{max-width:48%;line-height:1.6}}
+</style>
+</head>
+<body>
+<div id="app">
+<header><div class="brand"><i class="mark"></i><div>PRECISION / LAB <small style="display:block;margin-top:3px">精密制造 · 数字展厅</small></div></div><div class="live"><i class="dot"></i> REALTIME 3D EXPERIENCE</div></header>
+<main>
+<aside class="left">
+<div class="eyebrow">ENGINEERING SHOWCASE / 01</div><h1 class="section-title">加工工艺</h1><div class="sub">探索精密制造设备、加工过程与机械结构。</div>
+<div class="scene-list" id="sceneList">
+<button class="scene active" data-scene="edm"><b><i class="num">01</i>电火花成型</b><span>EDM / 放电加工</span></button>
+<button class="scene" data-scene="engrave"><b><i class="num">02</i>数控精雕</b><span>CNC / 精密切削</span></button>
+<button class="scene" data-scene="assembly"><b><i class="num">03</i>精密装配</b><span>ASSEMBLY / 机构组装</span></button>
+<button class="scene" data-scene="mill"><b><i class="num">04</i>加工中心</b><span>MACHINING / 主轴系统</span></button>
+</div>
+<div class="legend"><span class="key"><i class="swatch"></i>设备 / 金属</span><span class="key"><i class="swatch amber"></i>加工动态</span></div>
+</aside>
+<section id="stage"><div id="view"></div><div id="loading">正在初始化三维工业场景…</div>
+<div class="overlay"><div class="tag" id="sceneCode">PROCESS / EDM-01</div><div class="headline" id="sceneTitle">电火花成型加工</div><div class="desc" id="sceneDesc">铜电极与模具钢之间形成脉冲放电，细密电火花在工作液中跃动，呈现非接触式精密加工过程。</div></div>
+<div class="hud"><div class="hint">拖动旋转视角 · 滚轮缩放 · 选择左侧工艺切换场景</div><div class="controls"><button class="ctrl" id="reset">重置视角</button><button class="ctrl" id="pause">暂停动画</button></div></div>
+</section>
+<aside class="right"><div class="eyebrow">LIVE PARAMETERS / SIMULATED</div><div class="metric"><label>PROCESS STATUS</label><strong id="status">RUNNING</strong><small>演示动画 · 非真实机床数据</small></div><div class="metric"><label>SPINDLE / MOTION</label><strong id="speed">—</strong><small id="speedUnit">场景动态参数</small></div><div class="metric"><label>PRECISION CLASS</label><strong id="precision">μm</strong><small>视觉演示标识，不代表实测精度</small></div><div class="info-card"><h3 id="detailTitle">放电加工原理</h3><p id="detailText">工具电极与工件保持微小间隙，在绝缘工作液中产生受控脉冲放电，逐步蚀除材料。此处为原理示意动画。</p></div><div class="info-card"><h3>交互说明</h3><p>可拖动查看设备不同角度，滚轮调整距离。切换工艺可查看不同的机械结构与运动方式。</p></div></aside>
+</main></div>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js';
+const mount=document.querySelector('#view'),scene=new THREE.Scene();scene.fog=new THREE.Fog(0x0a1117,15,34);
+const camera=new THREE.PerspectiveCamera(38,1,.1,100);camera.position.set(8,6,10);
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;mount.appendChild(renderer.domElement);
+const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.target.set(0,1.2,0);controls.minDistance=5;controls.maxDistance=19;controls.maxPolarAngle=Math.PI*.48;
+scene.add(new THREE.HemisphereLight(0xc9e5f2,0x1b242a,2));const key=new THREE.DirectionalLight(0xffffff,3.2);key.position.set(5,9,7);key.castShadow=true;key.shadow.mapSize.set(2048,2048);scene.add(key);const rim=new THREE.PointLight(0x36b9d0,35,18);rim.position.set(-5,4,-3);scene.add(rim);
+const mat=(color,metalness=.6,roughness=.3,emissive=0)=>new THREE.MeshStandardMaterial({color,metalness,roughness,emissive,emissiveIntensity:.8});
+const steel=mat(0x52616b,.85,.28),dark=mat(0x17232b,.7,.34),black=mat(0x090e12,.4,.4),alum=mat(0xaab8bf,.85,.2),copper=mat(0xb87543,.8,.22),cyan=mat(0x39c8dc,.55,.22,0x06333a),amber=mat(0xffa747,.4,.2,0x9b3900);
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(200,200),mat(0x0b1218,.25,.6));floor.rotation.x=-Math.PI/2;floor.position.y=-.03;floor.receiveShadow=true;scene.add(floor);
+const grid=new THREE.GridHelper(28,56,0x25404a,0x172832);grid.position.y=0;scene.add(grid);
+const world=new THREE.Group();scene.add(world);let active='edm',paused=false,anim=[],sparks=[],rotors=[],moving=[];
+function addMesh(g,m,p,par=world){const o=new THREE.Mesh(g,m);o.position.set(...p);o.castShadow=true;o.receiveShadow=true;par.add(o);return o}
+function box(w,h,d,m,p,par){return addMesh(new THREE.BoxGeometry(w,h,d),m,p,par)}
+function cyl(rt,rb,h,m,p,par=world,seg=32){return addMesh(new THREE.CylinderGeometry(rt,rb,h,seg),m,p,par)}
+function beam(a,b,r,m,par=world){const v=new THREE.Vector3(...a),w=new THREE.Vector3(...b),d=w.clone().sub(v);const o=addMesh(new THREE.CylinderGeometry(r,r,d.length(),12),m,[0,0,0],par);o.position.copy(v.add(w).multiplyScalar(.5));o.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());return o}
+function frame(w,h,d,x,y,z,m=steel){box(w,.12,d,m,[x,y-h/2,z]);box(w,.12,d,m,[x,y+h/2,z]);box(.12,h,d,m,[x-w/2,y,z]);box(.12,h,d,m,[x+w/2,y,z]);}
+function baseMachine(){box(7,.35,4,dark,[0,.25,0]);for(let x of [-3,3])for(let z of [-1.55,1.55])box(.35,1.3,.35,steel,[x,.95,z]);box(6.4,.16,3.4,steel,[0,.48,0]);}
+function gear(parent,x,y,z,r,teeth=16,material=alum){const g=new THREE.Group();g.position.set(x,y,z);parent.add(g);cyl(r*.72,r*.72,.22,material,[0,0,0],g,48);for(let i=0;i<teeth;i++){const a=i*Math.PI*2/teeth;const t=box(r*.42,.22,r*.19,material,[Math.cos(a)*r*.82,0,Math.sin(a)*r*.82],g);t.rotation.y=-a;}cyl(r*.24,r*.24,.24,dark,[0,0,0],g);return g}
+function clear(){while(world.children.length){const o=world.children.pop();if(o.geometry)o.geometry.dispose();}anim=[];sparks=[];rotors=[];moving=[];controls.target.set(0,1.2,0)}
+function buildEDM(){baseMachine();frame(5.7,4,3.2,-.15,2.65,0,dark);box(4.8,.18,2.8,steel,[-.15,.72,0]);box(1.3,.16,1.1,alum,[-.15,.9,0]);box(.62,.35,.62,steel,[-.15,1.15,0]);box(.4,1.1,.4,dark,[-.15,2.0,0]);box(.3,.45,.3,copper,[-.15,1.25,0]);const ele=cyl(.22,.27,.9,copper,[-.15,1.1,0]);ele.position.y=1.4;moving.push({o:ele,kind:'pulse',base:1.4});box(2.6,.7,2.3,mat(0x24343d,.7,.18),[-.15,.94,0]);for(let i=0;i<5;i++)box(2.35,.035,2.05,mat(0x314b57,.6,.2),[-.15,.98+i*.07,0]);const work=box(1.6,.22,1.2,alum,[-.15,1.22,0]);const liquid=box(2.9,.08,2.5,mat(0x1b7c91,.35,.12,0x06242c),[-.15,1.52,0]);liquid.material.transparent=true;liquid.material.opacity=.28;
+for(let i=0;i<28;i++){const s=addMesh(new THREE.SphereGeometry(.025+Math.random()*.025,8,8),amber,[-.15+(Math.random()-.5)*.75,1.8+Math.random()*.5,(Math.random()-.5)*.65]);sparks.push({o:s,phase:Math.random()*6,origin:s.position.clone()})}
+for(let x of [-2.4,2.1]){cyl(.12,.12,1.6,steel,[x,2.3,-1.2]);cyl(.12,.12,1.6,steel,[x,2.3,1.2]);}
+}
+function buildEngrave(){baseMachine();frame(5.8,4.2,3.2,0,2.75,0,dark);box(5.3,.18,2.8,steel,[0,.72,0]);box(3.8,.2,2.3,alum,[0,.92,0]);const bed=box(2.5,.16,1.55,mat(0x8b989d,.85,.24),[0,1.12,0]);for(let i=0;i<12;i++)box(.025,.012,1.45,dark,[-1.1+i*.2,1.21,0]);box(.22,1.5,.22,steel,[0,2.35,0]);box(.9,.28,.65,dark,[0,3.1,0]);const spindle=cyl(.18,.24,.75,alum,[0,2.65,0]);const tool=cyl(.055,.16,.5,copper,[0,2.02,0]);rotors.push({o:tool,axis:'y',speed:18});moving.push({o:spindle,kind:'sweep',base:0});const cutter=cyl(.045,.11,.22,alum,[0,1.65,0]);rotors.push({o:cutter,axis:'y',speed:28});for(let i=0;i<18;i++){const chip=addMesh(new THREE.BoxGeometry(.09,.018,.035),amber,[Math.random()*1.6-.8,1.35,Math.random()*1-.5]);moving.push({o:chip,kind:'chip',phase:Math.random()*6,base:chip.position.y})}
+}
+function buildAssembly(){baseMachine();box(5,.22,2.6,steel,[0,.75,0]);for(let x of [-2,2])box(.22,2,.22,dark,[x,1.8,0]);beam([-2,2.7,0],[2,2.7,0],.1,steel);const g1=gear(world,-.8,1.5,0,.85,18,alum),g2=gear(world,.75,1.5,0,.62,14,copper);rotors.push({o:g1,axis:'y',speed:1.1},{o:g2,axis:'y',speed:-1.42});for(let i=0;i<4;i++){const shaft=cyl(.11,.11,1.4,steel,[ -1.8+i*1.2,1.45,-.9]);rotors.push({o:shaft,axis:'y',speed:(i%2?1:-1)*.7})}const lift=box(1.5,.35,1.5,cyan,[0,3.4,0]);moving.push({o:lift,kind:'drop',base:3.4});for(let i=0;i<4;i++){const bolt=cyl(.09,.09,.16,alum,[-.5+i*.33,1.35,.8]);}
+}
+function buildMill(){baseMachine();frame(5.8,4.1,3.2,0,2.7,0,dark);box(5.1,.18,2.8,steel,[0,.7,0]);box(2.8,.25,1.9,alum,[0,.95,0]);box(.85,.25,.85,dark,[0,3.1,0]);const spindle=cyl(.24,.3,1.1,alum,[0,2.45,0]);const col=cyl(.09,.12,.55,copper,[0,1.62,0]);rotors.push({o:spindle,axis:'y',speed:1.8},{o:col,axis:'y',speed:25});for(let i=0;i<8;i++){const t=box(.38,.08,.08,steel,[0,3.0,0]);t.rotation.y=i*Math.PI/4;moving.push({o:t,kind:'orbit',phase:i*Math.PI/4,base:3})}const carousel=new THREE.Group();carousel.position.set(2.3,2.4,-.5);world.add(carousel);cyl(.7,.7,.18,dark,[0,0,0],carousel);for(let i=0;i<8;i++){const a=i*Math.PI/4;box(.18,.8,.18,alum,[Math.cos(a)*.65,0,Math.sin(a)*.65],carousel)}rotors.push({o:carousel,axis:'y',speed:.4});
+}
+const configs={edm:{code:'PROCESS / EDM-01',title:'电火花成型加工',desc:'铜电极与模具钢之间形成脉冲放电，细密电火花在工作液中跃动，呈现非接触式精密加工过程。',speed:'PULSE / 视觉模拟',precision:'μm级示意',detail:'放电加工原理',text:'工具电极与工件保持微小间隙，在绝缘工作液中产生受控脉冲放电，逐步蚀除材料。此处为原理示意动画。'},engrave:{code:'PROCESS / CNC-02',title:'数控精雕加工',desc:'高速主轴带动精密刀具沿设定路径运动，在金属表面逐层切削，形成细腻的纹理与轮廓。',speed:'24,000 RPM*',precision:'微米级示意',detail:'精雕切削过程',text:'刀具旋转与多轴进给共同完成轮廓加工。切屑、刀纹与表面反光为程序化视觉效果，并非真实机床采集。'},assembly:{code:'PROCESS / ASM-03',title:'精密机械装配',desc:'齿轮、轴系与结构件按装配关系逐步组合，观察传动机构的啮合与联动。',speed:'GEAR / 联动',precision:'装配示意',detail:'机械传动结构',text:'演示齿轮啮合、轴系旋转和部件定位。模型为结构展示，不对应特定品牌或真实设备型号。'},mill:{code:'PROCESS / CNC-04',title:'数控加工中心',desc:'主轴系统、刀具与刀库协同运动，展示数控加工中心的核心机械结构。',speed:'12,000 RPM*',precision:'设备结构示意',detail:'主轴与刀库',text:'以主轴旋转、刀具运动和刀库转位展示加工中心的典型动作。转速为视觉演示标签，不是实测参数。'}};
+function setScene(id){active=id;clear();({edm:buildEDM,engrave:buildEngrave,assembly:buildAssembly,mill:buildMill}[id])();const c=configs[id];for(const k of ['code','title','desc'])document.querySelector('#scene'+k[0].toUpperCase()+k.slice(1)).textContent=c[k];document.querySelector('#speed').textContent=c.speed;document.querySelector('#precision').textContent=c.precision;document.querySelector('#detailTitle').textContent=c.detail;document.querySelector('#detailText').textContent=c.text;document.querySelectorAll('.scene').forEach(b=>b.classList.toggle('active',b.dataset.scene===id));camera.position.set(8,6,10);controls.target.set(0,1.3,0);controls.update()}
+document.querySelectorAll('.scene').forEach(b=>b.addEventListener('click',()=>setScene(b.dataset.scene)));document.querySelector('#reset').onclick=()=>{camera.position.set(8,6,10);controls.target.set(0,1.2,0);controls.update()};document.querySelector('#pause').onclick=e=>{paused=!paused;e.target.textContent=paused?'继续动画':'暂停动画';document.querySelector('#status').textContent=paused?'PAUSED':'RUNNING'};
+const clock=new THREE.Clock();function resize(){const w=mount.clientWidth,h=mount.clientHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h)}window.addEventListener('resize',resize);resize();
+function tick(){requestAnimationFrame(tick);const t=clock.getElapsedTime();if(!paused){for(const r of rotors)r.o.rotation[r.axis]+=r.speed*.008;for(const m of moving){if(m.kind==='pulse')m.o.position.y=m.base+Math.sin(t*8)*.035;if(m.kind==='sweep')m.o.position.x=Math.sin(t*.7)*1.2;if(m.kind==='chip'){m.o.position.y=m.base+Math.abs(Math.sin(t*3+m.phase))*.22;m.o.rotation.z=t*2+m.phase}if(m.kind==='drop')m.o.position.y=m.base+.12*Math.sin(t*1.5);if(m.kind==='orbit'){m.o.position.x=Math.cos(t*1.5+m.phase)*.5;m.o.position.z=Math.sin(t*1.5+m.phase)*.5}}for(const s of sparks){const q=(t*3+s.phase)%1;s.o.position.set(s.origin.x+(Math.random()-.5)*.012,1.35+q*.65,s.origin.z+(Math.random()-.5)*.012);s.o.material.opacity=1-q;s.o.scale.setScalar(.45+Math.random()*.9)}}controls.update();renderer.render(scene,camera)}
+setScene('edm');tick();document.querySelector('#loading').style.opacity=0;setTimeout(()=>document.querySelector('#loading').remove(),600);
+</script>
+</body></html>
