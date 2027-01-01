@@ -13,6 +13,36 @@ section{padding:120px 8vw}.section-top{display:flex;justify-content:space-betwee
 .contact{padding:110px 8vw 55px;background:#0b1012}.contact-inner{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;padding-bottom:75px;border-bottom:1px solid var(--line)}.contact h2{font-size:clamp(45px,7vw,90px);letter-spacing:-.075em;line-height:.9;margin:20px 0}.contact p{color:#9aa6a7;font-size:12px;line-height:1.9;max-width:300px}.footer{display:flex;justify-content:space-between;padding-top:25px;color:#778385;font-size:10px;letter-spacing:.12em}.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}.reveal.visible{opacity:1;transform:none}
 @media(max-width:760px){nav{height:64px}.navlinks{display:none}.hero{padding:120px 7vw 70px;min-height:900px;align-items:flex-start}.hero-copy{max-width:100%}h1{font-size:clamp(58px,15vw,90px)}.machine-wrap{top:49%;right:-12%;width:100vw;height:42%;opacity:.82}.hero:after{background:linear-gradient(180deg,rgba(8,11,13,.15),rgba(8,11,13,.15) 45%,#080b0d 90%)}.hero-index{left:7vw}.scroll{right:7vw}.section-top{display:block}.section-top p{margin-top:22px}.process{grid-template-columns:1fr}.process-card{min-height:300px}.stats{grid-template-columns:repeat(2,1fr)}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}section{padding:85px 7vw}.showcase-grid{grid-template-columns:1fr}.showcase-main{min-height:330px}.showcase-side{min-height:330px}.contact-inner{display:block}.contact p{margin:25px 0}.footer{gap:15px;flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* FORM PREMIUM MOTION LAYER */
+:root{--motion-ease:cubic-bezier(.22,.7,.18,1)}
+html{scroll-padding-top:90px}
+body{background-image:radial-gradient(ellipse at 50% -30%,rgba(80,115,119,.12),transparent 55%)}
+nav{position:fixed;background:linear-gradient(180deg,rgba(8,11,13,.88),rgba(8,11,13,.28));backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);transition:background .45s var(--motion-ease),border-color .45s}
+nav.is-scrolled{background:rgba(8,11,13,.88);border-color:rgba(198,255,77,.22)}
+.navlinks a,.navright,.brand,.btn,.text-link,.outline-link{transition:color .35s,opacity .35s,transform .35s var(--motion-ease)}
+.navlinks a{position:relative;padding:10px 0}
+.navlinks a:after{content:"";position:absolute;left:0;bottom:3px;width:100%;height:1px;background:var(--lime);transform:scaleX(0);transform-origin:right;transition:transform .45s var(--motion-ease)}
+.navlinks a:hover:after,.navlinks a.is-active:after{transform:scaleX(1);transform-origin:left}
+.btn{position:relative;overflow:hidden;isolation:isolate}
+.btn:before{content:"";position:absolute;inset:0;background:#e0ff9a;transform:translateX(-105%);transition:transform .55s var(--motion-ease);z-index:-1}
+.btn:hover:before{transform:translateX(0)}
+.btn:hover{transform:translateY(-3px);box-shadow:0 12px 35px rgba(198,255,77,.14)}
+.process-card{transform-style:preserve-3d;will-change:transform;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(198,255,77,.075),transparent 42%),linear-gradient(145deg,#141c1f,#0c1113)}
+.process-card:after{content:"";position:absolute;inset:0;border:1px solid transparent;pointer-events:none;transition:border-color .4s}
+.process-card:hover:after{border-color:rgba(198,255,77,.2)}
+.showcase-main,.showcase-side{transition:transform .8s var(--motion-ease),box-shadow .8s var(--motion-ease)}
+.showcase-main:hover{transform:translateY(-5px)}
+.showcase-side:hover{box-shadow:0 25px 65px rgba(0,0,0,.2)}
+.reveal{transition:opacity .95s var(--motion-ease),transform .95s var(--motion-ease);transition-delay:var(--reveal-delay,0ms)}
+.motion-progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--lime);z-index:30;box-shadow:0 0 12px rgba(198,255,77,.65);transform-origin:left}
+.motion-wash{position:fixed;inset:0;z-index:25;pointer-events:none;background:radial-gradient(ellipse at 50% 55%,rgba(198,255,77,.11),rgba(8,11,13,.96) 72%);opacity:0;transition:opacity .55s var(--motion-ease)}
+.motion-wash.is-active{opacity:1}
+.cursor-aura{position:fixed;left:0;top:0;width:260px;height:260px;border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(circle,rgba(198,255,77,.055),transparent 68%);transform:translate(-50%,-50%);opacity:0;transition:opacity .4s}
+body.has-pointer .cursor-aura{opacity:1}
+@media(max-width:760px){nav{background:rgba(8,11,13,.82)}.cursor-aura{display:none}.process-card:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.motion-wash{display:none}.motion-progress{display:none}}
+
 </style><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.css"></head>
 <body><div class="grain"></div>
 <nav><a class="brand" href="#">F<span>O</span>RM / 工业</a><div class="navlinks"><a href="#process">制造工艺</a><a href="#precision">精密技术</a><a href="#contact">联系我们</a></div><a class="navright" href="#contact">PROJECT INQUIRY ↗</a></nav>
@@ -25,7 +55,69 @@ section{padding:120px 8vw}.section-top{display:flex;justify-content:space-betwee
 <section class="showcase" id="precision"><div class="section-top reveal"><div><div class="kicker">02 / THE CORE</div><h2>精密，不止于表面。</h2></div><p>真正的精度藏在型腔、配合面与每一个看不见的结构之中。</p></div><div class="showcase-grid"><div class="showcase-main reveal"><div class="plate back"></div><div class="plate"></div><div class="cavity"></div><div class="showcase-label">MOLD CORE / HIGH-PRECISION FINISH</div></div><div class="showcase-side reveal"><div><div class="kicker">ENGINEERING DETAIL / 004</div><h3>MADE FOR<br>THE PERFECT<br><span style="color:var(--lime)">RESULT.</span></h3><p>结构设计、材料性能与加工精度协同工作。让复杂结构可靠成型，让产品细节始终如一。</p></div><a class="outline-link" href="#contact">DISCUSS YOUR PROJECT　↗</a></div></div></section>
 <section class="contact" id="contact"><div class="contact-inner reveal"><div><div class="kicker">03 / START A PROJECT</div><h2>LET'S MAKE<br>IT <em>PRECISE.</em></h2></div><div><p>有模具开发、精密加工或定制制造需求？让我们从图纸与想法开始。</p><a class="btn" href="mailto:hello@form-industrial.example">联系制造团队　↗</a></div></div><div class="footer"><span>© 2027 FORM INDUSTRIAL</span><span>PRECISION TOOLING / MOLD ENGINEERING</span><span>DESIGNED FOR THE NEXT FORM.</span></div></section>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.min.js"></script><script>
-if(window.Lenis){const lenis=new Lenis({duration:1.15,lerp:.085,smoothWheel:true,syncTouch:true,touchInertiaMultiplier:1.15,wheelMultiplier:.9,anchors:true});function raf(time){lenis.raf(time);requestAnimationFrame(raf)}requestAnimationFrame(raf)}
+if(window.Lenis){const lenis=new Lenis({duration:1.15,lerp:.085,smoothWheel:true,syncTouch:true,touchInertiaMultiplier:1.15,wheelMultiplier:.9,anchors:true});function raf(time){lenis.raf(time);requestAnimationFrame(raf)}requestAnimationFrame(raf);window.formLenis=lenis}
 const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.14});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
 document.addEventListener('pointermove',e=>{const m=document.querySelector('.machine');if(!m||innerWidth<760)return;const x=(e.clientX/innerWidth-.5)*5;const y=(e.clientY/innerHeight-.5)*-4;m.style.transform=`rotateY(${-22+x}deg) rotateX(${8+y}deg)`});
+
+/* FORM PREMIUM MOTION LAYER */
+(()=>{
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const nav=document.querySelector('nav');
+ const progress=document.createElement('div');progress.className='motion-progress';document.body.append(progress);
+ const wash=document.createElement('div');wash.className='motion-wash';document.body.append(wash);
+ const aura=document.createElement('div');aura.className='cursor-aura';document.body.append(aura);
+ let scrollTick=false;
+ const updateScroll=()=>{
+   const max=document.documentElement.scrollHeight-innerHeight;
+   progress.style.width=(max>0?scrollY/max*100:0)+'%';
+   nav?.classList.toggle('is-scrolled',scrollY>24);
+   scrollTick=false;
+ };
+ addEventListener('scroll',()=>{if(!scrollTick){requestAnimationFrame(updateScroll);scrollTick=true}},{passive:true});updateScroll();
+ if(!reduce && matchMedia('(pointer:fine)').matches){
+   document.body.classList.add('has-pointer');
+   addEventListener('pointermove',e=>{aura.style.left=e.clientX+'px';aura.style.top=e.clientY+'px'},{passive:true});
+ }
+ document.querySelectorAll('.reveal').forEach((el,i)=>el.style.setProperty('--reveal-delay',(i%3)*90+'ms'));
+ const sections=[...document.querySelectorAll('section[id]')];
+ const links=[...document.querySelectorAll('.navlinks a')];
+ if('IntersectionObserver' in window){
+   const activeObserver=new IntersectionObserver(entries=>{
+     entries.forEach(entry=>{if(entry.isIntersecting){links.forEach(a=>a.classList.toggle('is-active',a.getAttribute('href')==='#'+entry.target.id))}});
+   },{rootMargin:'-35% 0px -55% 0px'});
+   sections.forEach(s=>activeObserver.observe(s));
+ }
+ document.querySelectorAll('a[href^="#"]').forEach(a=>{
+   a.addEventListener('click',e=>{
+     const target=document.querySelector(a.getAttribute('href'));
+     if(!target)return;
+     e.preventDefault();
+     if(!reduce){wash.classList.add('is-active');setTimeout(()=>wash.classList.remove('is-active'),420)}
+     const top=target.getBoundingClientRect().top+scrollY-(nav?.offsetHeight||0)+1;
+     if(window.formLenis)window.formLenis.scrollTo(top,{duration:1.15});
+     else scrollTo({top,behavior:reduce?'auto':'smooth'});
+     history.replaceState(null,'',a.getAttribute('href'));
+   });
+ });
+ document.querySelectorAll('.process-card').forEach(card=>{
+   card.addEventListener('pointermove',e=>{
+     if(innerWidth<761||reduce)return;
+     const r=card.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+     card.style.setProperty('--mx',x+'px');card.style.setProperty('--my',y+'px');
+     const rx=((y/r.height)-.5)*-2,ry=((x/r.width)-.5)*2;
+     card.style.transform='perspective(900px) rotateX('+rx+'deg) rotateY('+ry+'deg) translateY(-5px)';
+   });
+   card.addEventListener('pointerleave',()=>{card.style.transform=''});
+ });
+ const counters=document.querySelectorAll('.stat strong');
+ const counterObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
+   if(!entry.isIntersecting)return;
+   const el=entry.target,raw=el.textContent.trim(),match=raw.match(/^([\d.]+)(.*)$/);
+   if(match&&!reduce){const end=parseFloat(match[1]),suffix=match[2],start=performance.now(),duration=1150;
+     const frame=now=>{const t=Math.min(1,(now-start)/duration),ease=1-Math.pow(1-t,3);el.textContent=(Number.isInteger(end)?Math.round(end*ease): (end*ease).toFixed(3))+suffix;if(t<1)requestAnimationFrame(frame);else el.textContent=raw};requestAnimationFrame(frame)}
+   counterObserver.unobserve(el);
+ }),{threshold:.65});
+ counters.forEach(el=>counterObserver.observe(el));
+})();
+
 </script></body></html>
