@@ -262,39 +262,61 @@ function cylinder(parent,r1,r2,h,mat,x=0,y=0,z=0,segments=32){
 function ring(parent,r,t,mat,x=0,y=0,z=0){
  const mesh=new THREE.Mesh(new THREE.TorusGeometry(r,t,10,48),mat);mesh.position.set(x,y,z);parent.add(mesh);return mesh;
 }
+function createBumperShape(){
+ const s=new THREE.Shape();
+ s.moveTo(-1.62,.08);
+ s.bezierCurveTo(-1.55,.48,-1.18,.66,-.72,.7);
+ s.bezierCurveTo(-.25,.77,.25,.77,.72,.7);
+ s.bezierCurveTo(1.18,.66,1.55,.48,1.62,.08);
+ s.lineTo(1.48,-.42);
+ s.bezierCurveTo(1.05,-.58,.55,-.64,0,-.62);
+ s.bezierCurveTo(-.55,-.64,-1.05,-.58,-1.48,-.42);
+ s.closePath();
+ const grille=new THREE.Path();
+ grille.moveTo(-.72,.02);grille.bezierCurveTo(-.45,.22,.45,.22,.72,.02);
+ grille.lineTo(.62,-.27);grille.bezierCurveTo(.3,-.38,-.3,-.38,-.62,-.27);grille.closePath();
+ s.holes.push(grille);
+ return s;
+}
 function createMold(group,variant=0){
- const steel=metal(0x849296,.23,.92), dark=metal(0x27363a,.3,.88), cavity=metal(0x101719,.18,.8), bright=metal(0xc0cbca,.2,.9), lime=metal(0xd8dde0,.25,.55);
- const base=box(group,3.5,.42,2.65, dark,0,-.35,0);
- box(group,3.28,.12,2.42,bright,0,-.08,0);
- const top=box(group,3.12,.48,2.28,steel,0,.42,0);
- box(group,1.65,.08,1.18,cavity,0,.69,0);
- box(group,1.48,.025,1.02,dark,0,.74,0);
- // Raised cavity rim and machining edge
- for(const [x,z,w,d] of [[0,-.58,1.75,.08],[0,.58,1.75,.08],[-.84,0,.08,1.22],[.84,0,.08,1.22]]){
-  box(group,w,.09,d,bright,x,.76,z);
+ const steel=metal(0x849296,.23,.92),dark=metal(0x27363a,.3,.88),cavity=metal(0x101719,.18,.8),bright=metal(0xc0cbca,.2,.9),plastic=new THREE.MeshPhysicalMaterial({color:0x101214,metalness:.12,roughness:.24,clearcoat:.9,clearcoatRoughness:.16});
+ // Two heavy mold halves with a broad automotive bumper cavity.
+ box(group,3.75,.38,2.75,dark,0,-.48,0);
+ box(group,3.58,.12,2.58,bright,0,-.22,0);
+ const lower=box(group,3.42,.42,2.42,steel,0,.06,0);
+ box(group,3.5,.12,2.5,dark,0,.36,0);
+ const fasciaGeo=new THREE.ExtrudeGeometry(createBumperShape(),{depth:.34,bevelEnabled:true,bevelSegments:3,steps:1,bevelSize:.045,bevelThickness:.045,curveSegments:20});
+ const fascia=new THREE.Mesh(fasciaGeo,plastic);fascia.position.set(0,.62,-.17);group.add(fascia);
+ // Characteristic grille and side air-intake details on the molded bumper face.
+ const trim=metal(0x687176,.32,.78),opening=metal(0x050607,.34,.25);
+ const grilleFrame=new THREE.Mesh(new THREE.TorusGeometry(.47,.035,10,64),trim);grilleFrame.scale.set(1.55,.55,1);grilleFrame.position.set(0,.76,.205);group.add(grilleFrame);
+ for(const x of [-1.12,1.12]){
+  const lamp=new THREE.Mesh(new THREE.TorusGeometry(.19,.045,12,40),bright);lamp.scale.set(1.15,.72,1);lamp.position.set(x,.77,.2);group.add(lamp);
+  const inset=new THREE.Mesh(new THREE.CircleGeometry(.16,32),opening);inset.scale.set(1.15,.72,1);inset.position.set(x,.77,.19);group.add(inset);
  }
- // guide pillars and fastening bolts
- for(const x of [-1.35,1.35]) for(const z of [-.92,.92]){
-  cylinder(group,.105,.105,.18,bright,x,.72,z,24);
-  cylinder(group,.045,.045,.018,cavity,x,.82,z,20);
+ // Guide pillars, bushings, tie bars and clamp hardware.
+ for(const x of [-1.42,1.42])for(const z of [-.92,.92]){
+  cylinder(group,.11,.11,.7,bright,x,.42,z,28);
+  cylinder(group,.16,.16,.12,dark,x,.13,z,28);
+  cylinder(group,.055,.055,.025,cavity,x,.8,z,20);
  }
- for(const x of [-1.25,1.25]) for(const z of [-.92,.92]){
-  cylinder(group,.12,.12,.14,dark,x,-.03,z,24);
-  cylinder(group,.07,.07,.025,bright,x,.05,z,6);
+ for(const x of [-1.55,1.55]){
+  box(group,.12,.7,.16,bright,x,.1,0);
+  for(const z of [-.72,.72])cylinder(group,.085,.085,.08,dark,x,-.19,z,20);
  }
+ // Raised upper platen and precision insert frame.
  if(variant===1){
-  // slim precision insert
-  box(group,.9,.15,1.65,bright,0,.9,0);
-  box(group,.62,.06,1.25,cavity,0,.99,0);
-  for(let i=0;i<5;i++) cylinder(group,.035,.035,.04,lime,-.25+i*.125,1.04,.0,16);
+  box(group,1.1,.14,1.75,bright,0,.98,0);
+  box(group,.82,.055,1.4,cavity,0,1.08,0);
+  for(let i=0;i<6;i++)cylinder(group,.035,.035,.035,bright,-.35+i*.14,1.12,0,16);
  }else if(variant===2){
-  // separated mold plates and guide pins
-  top.position.y=.66;box(group,3.12,.35,2.28,steel,0,1.25,0);
-  for(const x of [-1.25,1.25])for(const z of [-.85,.85])cylinder(group,.07,.07,.72,bright,x,.92,z,20);
+  lower.position.y=-.1;
+  box(group,3.42,.34,2.42,steel,0,.78,0);
+  for(const x of [-1.25,1.25])for(const z of [-.82,.82])cylinder(group,.07,.07,.9,bright,x,.38,z,24);
  }else{
-  ring(group,.66,.018,lime,0,.8,0);
+  const badge=box(group,.5,.035,.24,bright,0,1.02,.1);
  }
- group.rotation.set(-.22,.35,-.12);
+ group.rotation.set(-.2,.32,-.08);
  return group;
 }
 function createProcessModel(group,type){
