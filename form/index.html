@@ -117,7 +117,7 @@ body.has-pointer .cursor-aura{opacity:1}
 .three-stage{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:4;pointer-events:none}
 .machine-wrap,.showcase-main,.mold-art,.process-card .visual{isolation:isolate}
 .three-stage{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}.is-rotating .three-stage{cursor:grabbing}.three-stage canvas{width:100%;height:100%;display:block;outline:0}
-.machine-wrap>.machine,.showcase-main>.plate,.showcase-main>.cavity,.mold-art>.gallery-block,.process-card .visual>*{opacity:0!important}
+.machine-wrap.three-ready>.machine,.showcase-main.three-ready>.plate,.showcase-main.three-ready>.cavity,.mold-art.three-ready>.gallery-block,.process-card .visual.three-ready>*{opacity:0!important}
 .process-card .visual{height:165px;bottom:8px;left:12px;right:12px}
 .mold-art{background:radial-gradient(ellipse at 50% 48%,#35484c,#11191c 65%,#080c0e)}
 .mold-art .three-stage{z-index:2}
@@ -248,6 +248,7 @@ document.addEventListener('pointermove',e=>{const m=document.querySelector('.mac
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
 import { RoomEnvironment } from 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/environments/RoomEnvironment.js';
+import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/GLTFLoader.js';
 
 const metalPalette = {steel:0x829094,dark:0x263438,black:0x11191c,edge:0xb9c5c2,lime:0xc6ff4d};
 function metal(color=metalPalette.steel,roughness=.26,metalness=.88){return new THREE.MeshStandardMaterial({color,metalness,roughness});}
@@ -341,7 +342,7 @@ function initStage(el,type,opts={}){
  renderer.outputColorSpace=THREE.SRGBColorSpace;
  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.2;
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
- renderer.domElement.className='three-stage';el.appendChild(renderer.domElement);
+ renderer.domElement.className='three-stage';el.appendChild(renderer.domElement);el.classList.add('three-ready');
  const scene=new THREE.Scene();
  const camera=new THREE.PerspectiveCamera(34,1,.1,100);camera.position.set(4.4,3.4,5.6);camera.lookAt(0,0,0);
  const pmrem=new THREE.PMREMGenerator(renderer);scene.environment=pmrem.fromScene(new RoomEnvironment(),.04).texture;pmrem.dispose();
@@ -354,6 +355,25 @@ function initStage(el,type,opts={}){
  else createProcessModel(model,type);
  if(type==='hero'){model.scale.setScalar(1.0);model.rotation.y=-.48;}
  if(type==='showcase'){model.scale.setScalar(.92);model.rotation.y=-.5;}
+ // CAD/STEP exports converted to GLB can be dropped into /form/models/.
+ // When a matching file exists it replaces the procedural preview; otherwise the preview remains visible.
+ const cadFiles={
+  hero:'mold-assembly.glb',showcase:'mold-core.glb',
+  'gallery-a':'mold-assembly.glb','gallery-b':'precision-insert.glb','gallery-c':'mold-assembly.glb',
+  design:'mold-design.glb',engrave:'cnc-machining.glb',wire:'wire-edm.glb',edm:'sinker-edm.glb',
+  polish:'mold-polishing.glb',trial:'mold-trial.glb',inspection:'mold-inspection.glb'
+ };
+ const cadName=cadFiles[type];
+ if(cadName){
+  const loader=new GLTFLoader();
+  loader.load('/form/models/'+cadName,gltf=>{
+   const cad=gltf.scene;cad.updateMatrixWorld(true);
+   const bounds=new THREE.Box3().setFromObject(cad),size=bounds.getSize(new THREE.Vector3()),center=bounds.getCenter(new THREE.Vector3());
+   const largest=Math.max(size.x,size.y,size.z)||1;cad.scale.setScalar((type==='hero'?3.5:2.8)/largest);
+   cad.position.sub(center.multiplyScalar(cad.scale.x));cad.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;if(o.material){o.material.side=THREE.DoubleSide;}}});
+   model.visible=false;scene.add(cad);cad.rotation.set(-.12,.28,0);model.userData.cadModel=cad;
+  },undefined,()=>{/* Keep the procedural preview until the matching CAD export is supplied. */});
+ }
  const floor=new THREE.Mesh(new THREE.CircleGeometry(3.5,64),new THREE.MeshBasicMaterial({color:0x0a1113,transparent:true,opacity:.15}));floor.rotation.x=-Math.PI/2;floor.position.y=-1.1;scene.add(floor);
  const resize=()=>{const w=el.clientWidth||300,h=el.clientHeight||200;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();};
  resize();const ro=new ResizeObserver(resize);ro.observe(el);
@@ -372,6 +392,7 @@ function initStage(el,type,opts={}){
   const t=clock.getElapsedTime();if(type==='edm'&&model.userData.discharge){model.userData.discharge.forEach((s,i)=>{const pulse=.35+.65*(.5+.5*Math.sin(t*13+i*2.1));s.scale.setScalar(pulse);s.material.opacity=pulse;});if(model.userData.edmGlow)model.userData.edmGlow.intensity=1.2+2.8*(.5+.5*Math.sin(t*17));}
   if(!dragging){yaw+=velocityY;pitch=Math.max(-.9,Math.min(1.05,pitch+velocityX));velocityY*=.92;velocityX*=.92;if(Math.abs(velocityY)+Math.abs(velocityX)<.0003){velocityY=0;velocityX=0;}updateCamera();}
   if(type==='hero'||type==='showcase'){model.position.y=Math.sin(t*.7)*.045;}
+  if(model.userData.cadModel&&(type==='hero'||type==='showcase'))model.userData.cadModel.position.y=Math.sin(t*.7)*.025;
   renderer.render(scene,camera);
  }
  animate();
