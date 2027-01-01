@@ -67,17 +67,73 @@ body.has-pointer .cursor-aura{opacity:1}
 .showcase-main:hover .cavity{transform:translateY(-2px) rotate(-9deg) translateZ(70px)}
 @media(max-width:760px){.machine-wrap:after{display:none}.hero-copy,.machine-wrap{animation-duration:.8s}}
 @media(prefers-reduced-motion:reduce){.hero-copy,.machine-wrap{animation:none}.machine-wrap:after{display:none}}
+
+/* PROCESS EXPANSION + MOLD PORTFOLIO */
+.process{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.process-card{min-height:350px;padding:27px 25px}
+.process-card h3{font-size:24px}
+.design-visual,.wire-visual,.polish-visual,.trial-visual{width:155px;height:102px;position:relative;transform:perspective(500px) rotateX(13deg) rotateZ(-7deg)}
+.design-visual:before,.wire-visual:before,.polish-visual:before,.trial-visual:before{content:"";position:absolute;inset:12px 8px;border:1px solid #829496;background:linear-gradient(145deg,#34484b,#101719);box-shadow:10px 12px 0 #070a0b}
+.design-visual i{position:absolute;z-index:1;left:37px;top:29px;width:78px;height:45px;border:1px solid var(--lime);clip-path:polygon(10% 0,90% 0,100% 20%,85% 100%,15% 100%,0 20%)}
+.design-visual b{position:absolute;z-index:1;left:74px;top:15px;width:1px;height:78px;background:rgba(198,255,77,.5)}
+.design-visual span{position:absolute;z-index:2;left:22px;top:7px;width:110px;height:1px;background:#a9b8b8;transform:rotate(25deg)}
+.wire-visual i{position:absolute;z-index:2;left:50%;top:4px;height:91px;width:1px;background:var(--lime);box-shadow:0 0 9px var(--lime)}
+.wire-visual b{position:absolute;z-index:2;left:34%;top:37px;width:50px;height:30px;border:1px solid #b7c6c5;background:#172326}
+.polish-visual i{position:absolute;z-index:2;left:23px;top:27px;width:108px;height:50px;border:1px solid #b7c6c5;background:linear-gradient(115deg,#26383b,#9ba9a6 48%,#26383b);transform:skewX(-16deg)}
+.polish-visual b{position:absolute;z-index:3;left:45px;top:15px;width:68px;height:2px;background:var(--lime);box-shadow:0 0 12px var(--lime);transform:rotate(-18deg)}
+.polish-visual span{position:absolute;z-index:3;left:53px;top:47px;width:54px;height:1px;background:#eff8f2;transform:rotate(-18deg)}
+.trial-visual i{position:absolute;z-index:2;left:28px;top:25px;width:98px;height:55px;border:1px solid #b7c6c5;background:linear-gradient(135deg,#607276,#182629);clip-path:polygon(8% 0,92% 0,100% 14%,100% 86%,92% 100%,8% 100%,0 86%,0 14%)}
+.trial-visual b{position:absolute;z-index:3;left:75px;top:32px;width:1px;height:42px;background:var(--lime);box-shadow:0 0 10px rgba(198,255,77,.6)}
+.mold-gallery{background:#0b1012;color:var(--white);padding-top:115px;padding-bottom:125px}
+.mold-gallery .section-top p{color:var(--muted)}
+.mold-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.mold-item{min-width:0;border:1px solid var(--line);background:#11191b;transition:transform .65s var(--motion-ease),border-color .5s;overflow:hidden}
+.mold-item:hover{transform:translateY(-7px);border-color:rgba(198,255,77,.5)}
+.mold-art{height:300px;position:relative;overflow:hidden;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 45%,#45575a,#172326 60%,#0c1214)}
+.mold-art:after{content:"";position:absolute;inset:0;background:linear-gradient(130deg,transparent 30%,rgba(255,255,255,.08) 48%,transparent 62%);transform:translateX(-120%);transition:transform 1.1s var(--motion-ease)}
+.mold-item:hover .mold-art:after{transform:translateX(120%)}
+.mold-art-b{background:radial-gradient(ellipse at 50% 45%,#59686a,#202b2e 58%,#0c1214)}
+.mold-art-c{background:radial-gradient(ellipse at 50% 45%,#35494c,#11191b 62%,#090d0f)}
+.gallery-block{width:62%;height:48%;position:relative;transform:perspective(650px) rotateX(55deg) rotateZ(-28deg);border:1px solid #a9b8b6;background:linear-gradient(145deg,#657477,#202e31 58%,#0c1214);box-shadow:18px 24px 35px rgba(0,0,0,.5),inset 0 0 25px rgba(255,255,255,.08);transition:transform .8s var(--motion-ease)}
+.mold-item:hover .gallery-block{transform:perspective(650px) rotateX(48deg) rotateZ(-22deg) translateY(-8px) scale(1.04)}
+.gallery-block i{position:absolute;left:24%;top:20%;width:52%;height:60%;border:1px solid var(--lime);background:linear-gradient(145deg,#101719,#26383a);box-shadow:inset 0 0 25px #050809}
+.gallery-block b{position:absolute;left:9%;top:9%;width:82%;height:82%;border:1px solid rgba(220,235,230,.45)}
+.gallery-block span{position:absolute;right:12%;bottom:12%;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#eff5ef,#435356 55%,#080c0d)}
+.mold-art-b .gallery-block{width:47%;height:60%;transform:perspective(650px) rotateX(50deg) rotateZ(18deg)}
+.mold-art-b .gallery-block i{left:32%;top:10%;width:36%;height:80%;border-radius:2px}
+.mold-art-c .gallery-block{width:68%;height:40%;transform:perspective(650px) rotateX(58deg) rotateZ(-12deg)}
+.mold-art-c .gallery-block i{left:16%;top:15%;width:68%;height:70%;clip-path:polygon(10% 0,90% 0,100% 15%,100% 85%,90% 100%,10% 100%,0 85%,0 15%)}
+.art-caption{position:absolute;z-index:2;bottom:-45px;left:0;color:#c6ff4d;font-size:8px;letter-spacing:.2em;white-space:nowrap}
+.mold-meta{padding:23px 24px 27px}
+.mold-meta>span{font-size:9px;letter-spacing:.17em;color:var(--lime)}
+.mold-meta h3{font-size:21px;margin:13px 0 7px}
+.mold-meta p{font-size:11px;color:#91a0a1;margin:0;line-height:1.8}
+@media(max-width:900px){.process{grid-template-columns:repeat(2,minmax(0,1fr))}.mold-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.process{grid-template-columns:1fr}.process-card{min-height:310px}.mold-grid{grid-template-columns:1fr}.mold-art{height:260px}.mold-gallery{padding-top:85px;padding-bottom:90px}}
+
 </style><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.css"></head>
 <body><div class="grain"></div>
-<nav><a class="brand" href="#">F<span>O</span>RM / 工业</a><div class="navlinks"><a href="#process">制造工艺</a><a href="#precision">精密技术</a><a href="#contact">联系我们</a></div><a class="navright" href="#contact">PROJECT INQUIRY ↗</a></nav>
+<nav><a class="brand" href="#">F<span>O</span>RM / 工业</a><div class="navlinks"><a href="#process">制造工艺</a><a href="#precision">精密技术</a><a href="#molds">模具展示</a><a href="#contact">联系我们</a></div><a class="navright" href="#contact">PROJECT INQUIRY ↗</a></nav>
 <header class="hero"><div class="hero-copy"><div class="eyebrow">PRECISION TOOLING · 2027</div><h1>ENGINEERED<br>TO <em>FORM.</em></h1><p>从一块钢材，到精密成型。以工程思维雕刻每一处细节，让每一次开合，都精准如初。</p><div class="hero-actions"><a class="btn" href="#process">探索制造过程 <span>↗</span></a><a class="text-link" href="#precision">了解精密模具　↓</a></div></div>
 <div class="machine-wrap" aria-hidden="true"><div class="machine-glow"></div><div class="machine"><div class="plate back"></div><div class="plate"></div><div class="cavity"></div><i class="bolt b1"></i><i class="bolt b2"></i><i class="bolt b3"></i><i class="bolt b4"></i><div class="axis"></div><div class="scan"></div></div><div class="dimension dim1">±0.005 MM / TOLERANCE</div><div class="dimension dim2">HARDENED TOOL STEEL</div><div class="micro">MOLD CORE / SERIES 04<br>3-AXIS · 5-AXIS CNC</div></div><div class="hero-index">01 / 04　—　PRECISION IN EVERY DETAIL</div><div class="scroll">SCROLL TO EXPLORE　↓</div></header>
 <div class="marquee"><span>PRECISION ENGINEERING <b>✳</b> CNC MACHINING <b>✳</b> EDM TECHNOLOGY <b>✳</b> INJECTION MOLD <b>✳</b> BUILT TO PERFORM <b>✳</b> PRECISION ENGINEERING <b>✳</b> CNC MACHINING <b>✳</b> EDM TECHNOLOGY <b>✳</b> INJECTION MOLD <b>✳</b> BUILT TO PERFORM <b>✳</b></span></div>
 <section id="process"><div class="section-top reveal"><div><div class="kicker">01 / THE PROCESS</div><h2>每一道工序<br>都值得被精确。</h2></div><p>从材料选择到精密加工，再到最终装配。每个环节都围绕稳定性、精度与长期可靠性展开。</p></div>
-<div class="process"><article class="process-card reveal"><div class="number">01 — CNC MACHINING</div><h3>数控精密加工</h3><p>高速切削与多轴联动，塑造模具型腔与复杂曲面。</p><div class="visual"><div class="cnc"></div></div></article><article class="process-card reveal"><div class="number">02 — EDM DISCHARGE</div><h3>电火花成型</h3><p>以微细放电雕刻细节，处理深腔、窄槽与复杂轮廓。</p><div class="visual"><div class="cnc"></div><i class="spark s1"></i><i class="spark s2"></i><i class="spark s3"></i></div></article><article class="process-card reveal"><div class="number">03 — FIT & ASSEMBLY</div><h3>精密装配</h3><p>导向、定位与配合检查，让每一次合模顺畅稳定。</p><div class="visual"><div class="mold-visual"><i></i></div></div></article></div>
+<div class="process">
+<article class="process-card reveal"><div class="number">01 — MOLD DESIGN</div><h3>模具设计</h3><p>从产品结构与成型需求出发，完成模流分析、结构设计及加工图纸。</p><div class="visual"><div class="design-visual"><i></i><b></b><span></span></div></div></article>
+<article class="process-card reveal"><div class="number">02 — CNC ENGRAVING</div><h3>精雕加工</h3><p>高转速精密刀具加工细节纹理、曲面与高精度型腔。</p><div class="visual"><div class="cnc"></div><i class="spark s1"></i><i class="spark s2"></i></div></article>
+<article class="process-card reveal"><div class="number">03 — WIRE EDM</div><h3>线切割</h3><p>精密电极丝切割复杂轮廓、窄缝与高硬度材料，控制尺寸精度。</p><div class="visual"><div class="wire-visual"><i></i><b></b></div></div></article>
+<article class="process-card reveal"><div class="number">04 — POLISHING</div><h3>省模抛光</h3><p>细致修整分型面与型腔表面，提升光洁度、脱模表现与产品外观。</p><div class="visual"><div class="polish-visual"><i></i><b></b><span></span></div></div></article>
+<article class="process-card reveal"><div class="number">05 — MOLD TRIAL</div><h3>试模验证</h3><p>通过试模检查成型状态、尺寸与外观，记录问题并持续优化。</p><div class="visual"><div class="trial-visual"><i></i><b></b></div></div></article>
+<article class="process-card reveal"><div class="number">06 — FINAL INSPECTION</div><h3>模具检验与交付</h3><p>检查关键尺寸、配合状态及开合动作，确保模具达到交付要求。</p><div class="visual"><div class="mold-visual"><i></i></div></div></article>
+</div>
 <div class="stats reveal"><div class="stat"><strong>±0.005</strong><small>PRECISION / MM</small></div><div class="stat"><strong>24/7</strong><small>PROCESS CONTROL</small></div><div class="stat"><strong>5-AXIS</strong><small>ADVANCED MACHINING</small></div><div class="stat"><strong>100%</strong><small>DETAIL FOCUSED</small></div></div></section>
-<section class="showcase" id="precision"><div class="section-top reveal"><div><div class="kicker">02 / THE CORE</div><h2>精密，不止于表面。</h2></div><p>真正的精度藏在型腔、配合面与每一个看不见的结构之中。</p></div><div class="showcase-grid"><div class="showcase-main reveal"><div class="plate back"></div><div class="plate"></div><div class="cavity"></div><div class="showcase-label">MOLD CORE / HIGH-PRECISION FINISH</div></div><div class="showcase-side reveal"><div><div class="kicker">ENGINEERING DETAIL / 004</div><h3>MADE FOR<br>THE PERFECT<br><span style="color:var(--lime)">RESULT.</span></h3><p>结构设计、材料性能与加工精度协同工作。让复杂结构可靠成型，让产品细节始终如一。</p></div><a class="outline-link" href="#contact">DISCUSS YOUR PROJECT　↗</a></div></div></section>
-<section class="contact" id="contact"><div class="contact-inner reveal"><div><div class="kicker">03 / START A PROJECT</div><h2>LET'S MAKE<br>IT <em>PRECISE.</em></h2></div><div><p>有模具开发、精密加工或定制制造需求？让我们从图纸与想法开始。</p><a class="btn" href="mailto:hello@form-industrial.example">联系制造团队　↗</a></div></div><div class="footer"><span>© 2027 FORM INDUSTRIAL</span><span>PRECISION TOOLING / MOLD ENGINEERING</span><span>DESIGNED FOR THE NEXT FORM.</span></div></section>
+<section class="showcase" id="precision"><div class="section-top reveal"><div><div class="kicker">02 / ENGINEERING DETAIL</div><h2>精密，不止于表面。</h2></div><p>从结构设计到表面处理，每一个细节都服务于稳定成型与长期使用。</p></div><div class="showcase-grid"><div class="showcase-main reveal"><div class="plate back"></div><div class="plate"></div><div class="cavity"></div><div class="showcase-label">MOLD CORE / HIGH-PRECISION FINISH</div></div><div class="showcase-side reveal"><div><div class="kicker">ENGINEERING DETAIL / 004</div><h3>MADE FOR<br>THE PERFECT<br><span style="color:var(--lime)">RESULT.</span></h3><p>结构设计、材料性能与加工精度协同工作。让复杂结构可靠成型，让产品细节始终如一。</p></div><a class="outline-link" href="#contact">DISCUSS YOUR PROJECT　↗</a></div></div></section>
+<section class="mold-gallery" id="molds"><div class="section-top reveal"><div><div class="kicker">03 / MOLD PORTFOLIO</div><h2>模具展示<br>为每一种结构而造。</h2></div><p>精选模具结构与加工细节展示。实际项目图片可替换下方展示画面，呈现真实制造成果。</p></div><div class="mold-grid">
+<article class="mold-item reveal"><div class="mold-art mold-art-a"><div class="gallery-block"><i></i><b></b><span></span></div><div class="art-caption">CORE / CAVITY</div></div><div class="mold-meta"><span>01 / INJECTION TOOLING</span><h3>精密注塑模具</h3><p>型腔结构 · 精密配合 · 稳定成型</p></div></article>
+<article class="mold-item reveal"><div class="mold-art mold-art-b"><div class="gallery-block"><i></i><b></b><span></span></div><div class="art-caption">INSERT / DETAIL</div></div><div class="mold-meta"><span>02 / PRECISION INSERT</span><h3>精密镶件与模芯</h3><p>复杂轮廓 · 高精度加工 · 细节处理</p></div></article>
+<article class="mold-item reveal"><div class="mold-art mold-art-c"><div class="gallery-block"><i></i><b></b><span></span></div><div class="art-caption">MOLD / ASSEMBLY</div></div><div class="mold-meta"><span>03 / TOOL ASSEMBLY</span><h3>模具结构与装配</h3><p>导向定位 · 结构组合 · 合模检查</p></div></article>
+</div></section>
+<section class="contact" id="contact"><div class="contact-inner reveal"><div><div class="kicker">04 / START A PROJECT</div><h2>LET'S MAKE<br>IT <em>PRECISE.</em></h2></div><div><p>有模具开发、精密加工或定制制造需求？让我们从图纸与想法开始。</p><a class="btn" href="mailto:hello@form-industrial.example">联系制造团队　↗</a></div></div><div class="footer"><span>© 2027 FORM INDUSTRIAL</span><span>PRECISION TOOLING / MOLD ENGINEERING</span><span>DESIGNED FOR THE NEXT FORM.</span></div></section>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.min.js"></script><script>
 if(window.Lenis){const lenis=new Lenis({duration:1.15,lerp:.085,smoothWheel:true,syncTouch:true,touchInertiaMultiplier:1.15,wheelMultiplier:.9,anchors:true});function raf(time){lenis.raf(time);requestAnimationFrame(raf)}requestAnimationFrame(raf);window.formLenis=lenis}
 const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.14});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
