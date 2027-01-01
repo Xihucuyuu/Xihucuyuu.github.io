@@ -111,6 +111,17 @@ body.has-pointer .cursor-aura{opacity:1}
 @media(max-width:900px){.process{grid-template-columns:repeat(2,minmax(0,1fr))}.mold-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:760px){.process{grid-template-columns:1fr}.process-card{min-height:310px}.mold-grid{grid-template-columns:1fr}.mold-art{height:260px}.mold-gallery{padding-top:85px;padding-bottom:90px}}
 
+
+/* REAL-TIME 3D METAL RENDERING */
+.three-stage{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:4;pointer-events:none}
+.machine-wrap,.showcase-main,.mold-art,.process-card .visual{isolation:isolate}
+.machine-wrap>.machine,.showcase-main>.plate,.showcase-main>.cavity,.mold-art>.gallery-block,.process-card .visual>*{opacity:0!important}
+.process-card .visual{height:165px;bottom:8px;left:12px;right:12px}
+.mold-art{background:radial-gradient(ellipse at 50% 48%,#35484c,#11191c 65%,#080c0e)}
+.mold-art .three-stage{z-index:2}
+.showcase-main{background:radial-gradient(ellipse at 50% 45%,#9aa9a6,#263638 78%)}
+.machine-wrap .three-stage{z-index:2}
+@media(max-width:760px){.process-card .visual{height:150px}.machine-wrap .three-stage{opacity:.9}}
 </style><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.css"></head>
 <body><div class="grain"></div>
 <nav><a class="brand" href="#">F<span>O</span>RM / 工业</a><div class="navlinks"><a href="#process">制造工艺</a><a href="#precision">精密技术</a><a href="#molds">模具展示</a><a href="#contact">联系我们</a></div><a class="navright" href="#contact">PROJECT INQUIRY ↗</a></nav>
@@ -230,4 +241,125 @@ document.addEventListener('pointermove',e=>{const m=document.querySelector('.mac
    },{passive:true});
  }
 })();
-</script></body></html>
+</script>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
+import { RoomEnvironment } from 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/environments/RoomEnvironment.js';
+
+const metalPalette = {steel:0x829094,dark:0x263438,black:0x11191c,edge:0xb9c5c2,lime:0xc6ff4d};
+function metal(color=metalPalette.steel,roughness=.26,metalness=.88){return new THREE.MeshStandardMaterial({color,metalness,roughness});}
+function box(parent,w,h,d,mat,x=0,y=0,z=0,bevel=.06){
+ const geo=new THREE.BoxGeometry(w,h,d,1,1,1);
+ const mesh=new THREE.Mesh(geo,mat);mesh.position.set(x,y,z);parent.add(mesh);return mesh;
+}
+function cylinder(parent,r1,r2,h,mat,x=0,y=0,z=0,segments=32){
+ const mesh=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,segments),mat);mesh.position.set(x,y,z);parent.add(mesh);return mesh;
+}
+function ring(parent,r,t,mat,x=0,y=0,z=0){
+ const mesh=new THREE.Mesh(new THREE.TorusGeometry(r,t,10,48),mat);mesh.position.set(x,y,z);parent.add(mesh);return mesh;
+}
+function createMold(group,variant=0){
+ const steel=metal(0x849296,.23,.92), dark=metal(0x27363a,.3,.88), cavity=metal(0x101719,.18,.8), bright=metal(0xc0cbca,.2,.9), lime=metal(0xc6ff4d,.25,.55);
+ const base=box(group,3.5,.42,2.65, dark,0,-.35,0);
+ box(group,3.28,.12,2.42,bright,0,-.08,0);
+ const top=box(group,3.12,.48,2.28,steel,0,.42,0);
+ box(group,1.65,.08,1.18,cavity,0,.69,0);
+ box(group,1.48,.025,1.02,dark,0,.74,0);
+ // Raised cavity rim and machining edge
+ for(const [x,z,w,d] of [[0,-.58,1.75,.08],[0,.58,1.75,.08],[-.84,0,.08,1.22],[.84,0,.08,1.22]]){
+  box(group,w,.09,d,bright,x,.76,z);
+ }
+ // guide pillars and fastening bolts
+ for(const x of [-1.35,1.35]) for(const z of [-.92,.92]){
+  cylinder(group,.105,.105,.18,bright,x,.72,z,24);
+  cylinder(group,.045,.045,.018,cavity,x,.82,z,20);
+ }
+ for(const x of [-1.25,1.25]) for(const z of [-.92,.92]){
+  cylinder(group,.12,.12,.14,dark,x,-.03,z,24);
+  cylinder(group,.07,.07,.025,bright,x,.05,z,6);
+ }
+ if(variant===1){
+  // slim precision insert
+  box(group,.9,.15,1.65,bright,0,.9,0);
+  box(group,.62,.06,1.25,cavity,0,.99,0);
+  for(let i=0;i<5;i++) cylinder(group,.035,.035,.04,lime,-.25+i*.125,1.04,.0,16);
+ }else if(variant===2){
+  // separated mold plates and guide pins
+  top.position.y=.66;box(group,3.12,.35,2.28,steel,0,1.25,0);
+  for(const x of [-1.25,1.25])for(const z of [-.85,.85])cylinder(group,.07,.07,.72,bright,x,.92,z,20);
+ }else{
+  ring(group,.66,.018,lime,0,.8,0);
+ }
+ group.rotation.set(-.22,.35,-.12);
+ return group;
+}
+function createProcessModel(group,type){
+ const steel=metal(0x879598,.24,.9), dark=metal(0x263539,.3,.86), black=metal(0x101719,.2,.75), silver=metal(0xd0d8d5,.18,.9), lime=metal(0xc6ff4d,.22,.55);
+ if(type==='design'){
+  createMold(group,1);group.scale.setScalar(.57);
+  const edges=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(3.5,1.3,2.65)),new THREE.LineBasicMaterial({color:0xc6ff4d,transparent:true,opacity:.7}));edges.position.y=.3;group.add(edges);
+ }else if(type==='engrave'){
+  box(group,2.8,.35,1.9,dark,0,-.35,0);box(group,2.65,.08,1.75,steel,0,-.13,0);
+  const tool=cylinder(group,.12,.2,.75,silver,0,.42,0,32);cylinder(group,.045,.045,.2,black,0,.88,0,24);
+  const tip=new THREE.Mesh(new THREE.ConeGeometry(.09,.2,32),lime);tip.position.set(0,.95,0);group.add(tip);
+  for(let i=0;i<5;i++)box(group,.025,.018,1.2,lime,-.8+i*.4,-.07,0);
+ }else if(type==='wire'){
+  box(group,2.7,.55,1.8,dark,0,-.25,0);box(group,2.55,.1,1.65,steel,0,.08,0);
+  box(group,1.15,.04,.72,black,0,.16,0);
+  cylinder(group,.018,.018,1.45,lime,0,.55,0,12);
+  for(const x of [-.9,.9])cylinder(group,.16,.16,.25,silver,x,.45,0,32);
+ }else if(type==='polish'){
+  box(group,2.7,.38,1.8,dark,0,-.28,0);box(group,2.5,.08,1.6,silver,0,-.04,0);
+  cylinder(group,.58,.58,.16,black,0,.43,0,48);cylinder(group,.5,.5,.06,silver,0,.54,0,48);
+  ring(group,.53,.025,lime,0,.58,0);
+  for(let i=0;i<7;i++){const a=i*Math.PI*2/7; cylinder(group,.025,.025,.02,dark,Math.cos(a)*.38,.59,Math.sin(a)*.38,12);}
+ }else if(type==='trial'){
+  createMold(group,2);group.scale.setScalar(.57);
+  const nozzle=cylinder(group,.18,.06,.65,silver,0,1.15,0,32);nozzle.rotation.x=Math.PI;
+ }else{
+  createMold(group,0);group.scale.setScalar(.6);
+ }
+ group.rotation.y=-.35;return group;
+}
+function initStage(el,type,opts={}){
+ const renderer=new THREE.WebGLRenderer({alpha:true,antialias:true,powerPreference:'low-power'});
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));
+ renderer.outputColorSpace=THREE.SRGBColorSpace;
+ renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.2;
+ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ renderer.domElement.className='three-stage';el.appendChild(renderer.domElement);
+ const scene=new THREE.Scene();
+ const camera=new THREE.PerspectiveCamera(34,1,.1,100);camera.position.set(4.4,3.4,5.6);camera.lookAt(0,0,0);
+ const pmrem=new THREE.PMREMGenerator(renderer);scene.environment=pmrem.fromScene(new RoomEnvironment(),.04).texture;pmrem.dispose();
+ scene.add(new THREE.HemisphereLight(0xdde9ed,0x182124,2.0));
+ const key=new THREE.DirectionalLight(0xffffff,3.3);key.position.set(4,6,5);scene.add(key);
+ const rim=new THREE.DirectionalLight(0x9cecff,2.2);rim.position.set(-5,3,-4);scene.add(rim);
+ const green=new THREE.PointLight(0xc6ff4d,16,8);green.position.set(-2,1,3);scene.add(green);
+ const model=new THREE.Group();scene.add(model);
+ if(type==='hero'||type==='showcase'||type.startsWith('gallery'))createMold(model,type==='gallery-b'?1:type==='gallery-c'?2:0);
+ else createProcessModel(model,type);
+ if(type==='hero'){model.scale.setScalar(1.0);model.rotation.y=-.48;}
+ if(type==='showcase'){model.scale.setScalar(.92);model.rotation.y=-.5;}
+ const floor=new THREE.Mesh(new THREE.CircleGeometry(3.5,64),new THREE.MeshBasicMaterial({color:0x0a1113,transparent:true,opacity:.15}));floor.rotation.x=-Math.PI/2;floor.position.y=-1.1;scene.add(floor);
+ const resize=()=>{const w=el.clientWidth||300,h=el.clientHeight||200;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();};
+ resize();const ro=new ResizeObserver(resize);ro.observe(el);
+ let targetX=0,targetY=0;
+ el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();targetY=((e.clientX-r.left)/r.width-.5)*.28;targetX=((e.clientY-r.top)/r.height-.5)*.18;},{passive:true});
+ el.addEventListener('pointerleave',()=>{targetX=0;targetY=0;});
+ const clock=new THREE.Clock();
+ let visible=true;const io=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;});io.observe(el);
+ function animate(){if(!el.isConnected){ro.disconnect();io.disconnect();renderer.dispose();return;}requestAnimationFrame(animate);if(!visible)return;
+  const t=clock.getElapsedTime();model.rotation.y+= (targetY-model.rotation.y+(type==='hero'?-.48:0))*.025;
+  model.rotation.x+=(targetX-model.rotation.x)*.025;
+  if(type==='hero'||type==='showcase'){model.position.y=Math.sin(t*.7)*.045;}
+  renderer.render(scene,camera);
+ }
+ animate();
+}
+const stage=(el,type)=>{if(el&&!el.querySelector('.three-stage'))initStage(el,type);};
+stage(document.querySelector('.machine-wrap'),'hero');
+stage(document.querySelector('.showcase-main'),'showcase');
+document.querySelectorAll('.process-card').forEach((el,i)=>stage(el.querySelector('.visual'),['design','engrave','wire','polish','trial','inspection'][i]||'inspection'));
+document.querySelectorAll('.mold-art').forEach((el,i)=>stage(el,['gallery-a','gallery-b','gallery-c'][i]||'gallery-a'));
+</script>
+</body></html>
